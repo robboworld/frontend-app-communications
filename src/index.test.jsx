@@ -32,6 +32,11 @@ jest.mock('@edx/frontend-platform', () => ({
   ensureConfig: jest.fn(),
 }));
 
+jest.mock('@edx/frontend-platform/i18n', () => ({
+  ...jest.requireActual('@edx/frontend-platform/i18n'),
+  getLocale: () => 'ru',
+}));
+
 jest.mock('./components/bulk-email-tool/BulkEmailTool', () => 'Bulk Email Tool');
 jest.mock('./components/page-container/PageContainer', () => 'Page Container');
 jest.mock('./robbo/paginationLabels', () => jest.fn());
@@ -54,6 +59,7 @@ describe('app registry', () => {
     const callArgs = subscribe.mock.calls[0];
     expect(callArgs[0]).toEqual(APP_READY);
     callArgs[1]();
+    expect(document.documentElement.lang).toBe('ru');
     const [rendered] = mockRender.mock.calls[0];
     expect(rendered).toMatchSnapshot();
   });
